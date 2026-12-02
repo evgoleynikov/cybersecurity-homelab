@@ -1,42 +1,60 @@
-# Controlled incident investigation
+# Расследование учебного инцидента SOC
 
-**Date:** December 2, 2026  
-**Target:** Debian 13 `linux-client`, agent `001`  
-**Classification:** Authorized educational exercise; not a genuine attack.
+**Дата:** 2 декабря 2026 года  
+**Сервер:** Debian 13 `linux-client`, агент Wazuh `001`  
+**Тип события:** санкционированный учебный эксперимент, а не настоящая атака.
 
-## Evidence timeline (MSK, UTC+03:00)
+## 1. Задача расследования
 
-| Time | Source | Observed event |
+Определить, кто вошёл в систему, как был изменён контролируемый файл, какой процесс выполнил изменение и сработала ли автоматическая реакция Wazuh.
+
+## 2. Хронология (МСК, UTC+03:00)
+
+| Время | Источник | Подтверждённое событие |
 |---|---|---|
-| 13:58:12.930 | Wazuh rule **5715** | Successful SSH public-key authentication for `evgeny`, source `192.168.100.1`, target `192.168.100.30`, ED25519 |
-| 13:58:43 | Terminal | `date -Is`, `whoami`, `hostname` returned `2026-12-02T13:58:43+03:00`, `evgeny`, `linux-client` |
-| 14:00:23 | Controlled terminal action | `echo "SOC investigation $(date -Is)" \| sudo tee -a /tmp/wazuh-fim-test/whodata-test.txt` |
-| ~14:00 | Wazuh rule **100100**, level 10 | File-modification alert, Who-data attributed process `/usr/bin/tee` (PID 13183, PPID 13182), login user `evgeny`, effective user `root` |
-| 14:00:42.822 | Debian Active Response log | Rule **100100** event was recorded by a local Python script |
+| **13:58:12.930** | Wazuh, правило **5715** | Успешная SSH-аутентификация по ключу ED25519: пользователь `evgeny`, источник `192.168.100.1`, сервер `192.168.100.30`. |
+| **13:58:43** | Терминал Debian | Команды `date -Is`, `whoami`, `hostname` подтвердили время, пользователя `evgeny` и имя `linux-client`. |
+| **14:00:23** | Учебная команда | В тестовый файл добавлена строка с помощью `sudo tee`. |
+| **Около 14:00** | Wazuh, правило **100100**, уровень **10** | Who-data указал процесс `/usr/bin/tee` (PID `13183`, PPID `13182`), исходного пользователя `evgeny` и права `root`. |
+| **14:00:42.822** | Журнал Active Response на Debian | Python-скрипт зарегистрировал событие для правила **100100**. |
 
-## Wazuh file-integrity evidence
+Тестовая команда:
 
-- `syscheck.path`: `/tmp/wazuh-fim-test/whodata-test.txt`
-- `syscheck.mode`: `whodata`
-- `syscheck.audit.login_user.name`: `evgeny` (UID 1000)
-- `syscheck.audit.user.name`: `root` (UID 0)
-- `syscheck.audit.process.name`: `/usr/bin/tee`
-- `syscheck.audit.process.id`: `13183`
-- Changed attributes included size, mtime, MD5, SHA1, SHA256.
+```bash
+echo "SOC investigation $(date -Is)" | sudo tee -a /tmp/wazuh-fim-test/whodata-test.txt
+```
 
-The response log contained:
+## 3. Доказательства из Who-data
+
+| Поле | Значение | Что означает |
+|---|---|---|
+| `syscheck.path` | `/tmp/wazuh-fim-test/whodata-test.txt` | Изменённый файл |
+| `syscheck.mode` | `whodata` | Изменение зафиксировано с данными аудита |
+| `syscheck.audit.login_user.name` | `evgeny` (UID 1000) | Пользователь исходного сеанса |
+| `syscheck.audit.user.name` | `root` (UID 0) | Пользователь, с правами которого работал процесс |
+| `syscheck.audit.process.name` | `/usr/bin/tee` | Программа, изменившая файл |
+| `syscheck.audit.process.id` | `13183` | Идентификатор процесса |
+
+Также изменились размер, время модификации и контрольные суммы MD5, SHA1, SHA256.
+
+В журнале автоматической реакции появилась запись:
+
 ```text
 2026-12-02T11:00:42.822050+00:00 | Rule ID: 100100 | Agent: linux-client | File: /tmp/wazuh-fim-test/whodata-test.txt
 ```
 
-## Analyst conclusion
+Время в этой записи указано в **UTC**, что соответствует **14:00:42 МСК**.
 
-The sequence matches the authorized test of an SSH session followed by a privileged modification of a monitored file. Wazuh detected the change and invoked the safe logging response. No unauthorized access, compromise, or malicious intent was demonstrated.
+## 4. Заключение аналитика
 
-**Attribution limitation:** matching login names and timestamps do not prove every event belongs to the exact same SSH session. Audit session IDs, sudo events, and more complete logs would improve evidentiary strength.
+События согласуются с учебным сценарием: после успешного SSH-входа выполнено изменение файла с повышенными привилегиями, Wazuh обнаружил действие и запустил безопасный Python-скрипт для регистрации реакции.
 
-## Improvement ideas
+**Признаков несанкционированного доступа или компрометации по собранным данным не установлено.**
 
-- Capture redacted JSON records and precise timestamps.
-- Correlate SSH session identifiers and Auditd session metadata.
-- Extend rules to support clear escalation and false-positive handling.
+**Ограничение доказательств:** совпадение имени пользователя и времени не доказывает, что все действия относятся к одной SSH-сессии. Для более строгой связи необходимо сопоставить идентификаторы сеансов Auditd, события `sudo` и дополнительные журналы.
+
+## 5. Что можно улучшить
+
+- Сохранить обезличенные JSON-события и скриншоты с точным временем.
+- Сопоставлять события по идентификаторам Auditd/SSH-сессий.
+- Дополнить правила обработкой ложных срабатываний и процедурой эскалации.
