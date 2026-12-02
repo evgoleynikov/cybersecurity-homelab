@@ -1,75 +1,93 @@
-# Wazuh SOC Home Lab
+# Wazuh SOC Home Lab — домашняя лаборатория мониторинга безопасности
 
-**SIEM · Linux monitoring · Detection Engineering · Incident Investigation**
+**SIEM · Linux · Detection Engineering · Incident Response · Wazuh 4.14.10**
 
-> This is an authorized educational lab, not a production deployment or a confirmed cyberattack. Findings below are based on observed tests on owned virtual machines. Example configurations are reconstructed and should be compared with the deployed versions before reuse.
+> **О проекте.** Самостоятельно развёрнутая учебная лаборатория для отработки задач аналитика SOC: сбор и анализ событий, контроль целостности файлов, определение действий пользователей, создание правил обнаружения и проверка автоматической реакции. Все эксперименты выполнялись на собственных виртуальных машинах. Это не расследование реальной атаки.
 
-## Overview
+## Цель
 
-I deployed Wazuh **4.14.10** on Ubuntu and connected a **Debian 13** endpoint (agent ID `001`). I configured SSH event collection, File Integrity Monitoring (FIM), Linux Audit / Who-data, a custom alert rule, and a safe Active Response script. I then investigated a controlled scenario involving an SSH login, privileged file modification, and automated notification.
+Развернуть работающую SIEM-систему, подключить Linux-хост и пройти путь от получения события до его расследования: выяснить **что произошло, кто выполнил действие, какой процесс участвовал и как отреагировала система**.
 
-## Architecture
+## Архитектура
 
 ```text
-Lenovo Windows host / VirtualBox
-    Host-only: 192.168.100.1
-              |
-      192.168.100.0/24
-       /             \
-Ubuntu Wazuh       Debian 13
-wasuh-soc          linux-client
-192.168.100.10     192.168.100.30
-Manager            Wazuh Agent 001
-Indexer            journald + auditd
-Dashboard          FIM + Active Response
-Filebeat
+Lenovo / Windows / VirtualBox
+Host-only интерфейс: 192.168.100.1
+                |
+         192.168.100.0/24
+           /          \
+Ubuntu 24.04          Debian 13
+wasuh-soc             linux-client
+192.168.100.10        192.168.100.30
+Wazuh Manager         Wazuh Agent (ID 001)
+Wazuh Indexer         journald + auditd
+Wazuh Dashboard       FIM / Who-data
+Filebeat              Active Response
 
-Both guests also use NAT for package access.
+Дополнительно у обеих ВМ настроен NAT для доступа к репозиториям.
 ```
 
-All IPs shown are private lab addresses, not public services.
+Все IP-адреса относятся только к частной сети лаборатории.
 
-## Verified outcomes
+## Что удалось настроить и проверить
 
-| Topic | Finding |
+| Направление | Практический результат |
 |---|---|
-| SSH monitoring | Rule **5715** detected successful ED25519 public-key login; other controlled SSH failures were tested |
-| FIM | Rule **554** detected file creation, **550** modification, **553** deletion |
-| Who-data | Identified original login user `evgeny`, effective user `root`, and modifying process |
-| Custom detection | Rule **100100**, level **10**, detected changes to a specified test file |
-| Active Response | Python script wrote an agent-side response log; no firewall or account actions |
-| Vulnerability assessment | Reviewed GCC-family low-severity and libxml2 high-severity findings, including APT versions and exposure limitations |
-| Configuration assessment | CIS Debian 13 check **42060** changed from **Failed** to **Passed** after removing unused Telnet client |
-| Incident investigation | Correlated a public-key SSH login, privileged file write, Wazuh detection and response log |
+| **Мониторинг SSH** | Wazuh зафиксировал успешную аутентификацию по ключу ED25519: правило **5715**. Также проводились контролируемые тесты неуспешных входов. |
+| **File Integrity Monitoring** | Проверено обнаружение создания, изменения и удаления файлов: правила **554**, **550**, **553**. |
+| **Auditd / Who-data** | По событию изменения файла удалось определить исходного пользователя `evgeny`, привилегии `root` и конкретный процесс. |
+| **Своё правило обнаружения** | Создано правило **100100**, уровень **10**, для изменений контролируемого тестового файла. |
+| **Active Response** | Python-скрипт зарегистрировал срабатывание правила в отдельном журнале на агенте; никаких блокировок пользователей или IP не выполнялось. |
+| **Поиск уязвимостей** | Проверены CVE в пакетах GCC и `libxml2`, версии через APT и признаки доступности уязвимого компонента. |
+| **Аудит конфигурации SCA** | По политике CIS Debian 13 обнаружен Telnet-клиент; после безопасного удаления проверка **42060** перешла из **Failed** в **Passed**. |
+| **Расследование события** | Сопоставлены SSH-вход, выполнение команды с правами root, изменение файла, событие Wazuh и Active Response. |
 
-## Incident snapshot — 2026-12-02 (MSK)
+## Итоговое расследование — 2 декабря 2026 года
 
-| Time | Evidence |
+**Сценарий:** в учебном режиме выполнено SSH-подключение к Debian и изменение файла `/tmp/wazuh-fim-test/whodata-test.txt` через `sudo tee`.
+
+### Хронология (московское время)
+
+| Время | Подтверждённое действие |
 |---|---|
-| 13:58:12 | SSH public key accepted for `evgeny` from Windows host, Wazuh rule **5715** |
-| 13:58:43 | `whoami` and `hostname` verified `evgeny` and `linux-client` |
-| 14:00:23 | Authorized `sudo tee` append to monitored file |
-| ~14:00 | Wazuh **100100** alert: `/usr/bin/tee`, PID **13183**, login user `evgeny`, process user `root`, `whodata` |
-| 14:00:42 | Active Response log entry for rule **100100** |
+| **13:58:12** | Успешный SSH-вход пользователя `evgeny` с адреса `192.168.100.1`, правило **5715**. |
+| **13:58:43** | Командами `whoami` и `hostname` подтверждены пользователь `evgeny` и сервер `linux-client`. |
+| **14:00:23** | Выполнено контролируемое добавление строки в тестовый файл через `sudo tee`. |
+| **Около 14:00** | Сработало правило **100100**. Who-data зафиксировал `/usr/bin/tee`, PID **13183**, исходного пользователя `evgeny` и привилегии `root`. |
+| **14:00:42** | В журнале Python-скрипта Active Response появилась запись для правила **100100**. |
 
-The event chain is consistent with the exercise, but without an audit session ID it does not conclusively link every event to a single SSH session. No malicious activity was established.
+**Вывод:** Wazuh обнаружил изменение тестового файла, предоставил данные о пользователе и процессе и запустил безопасный сценарий автоматической реакции. Наличие злоумышленника или компрометации не установлено. Без дополнительной корреляции идентификаторов сессий нельзя строго доказать принадлежность всех событий одной SSH-сессии.
 
-## Technical documentation
+## Что оказалось важным на практике
 
-- [Deployment and validation](docs/deployment-notes.md)
-- [Incident investigation](docs/incident-investigation.md)
-- [Vulnerability assessment](docs/vulnerability-assessment.md)
-- [CIS SCA remediation](docs/sca-hardening.md)
-- [Custom rule XML](rules/soc_lab_rules.xml)
-- [Safe Active Response Python script](active-response/soc-lab-response.py)
-- [Evidence checklist](evidence/README.md)
+- **Владелец файла — не обязательно тот, кто его изменил.** Для определения действующего пользователя и процесса понадобился Auditd / Who-data.
+- **Срабатывание правила не означает реальную атаку.** Нужно учитывать контекст и подтверждающие события.
+- **High CVSS не равно подтверждённая эксплуатация.** При анализе уязвимостей важны установленная версия, доступные исправления и способ использования компонента.
+- **После исправления настройки нужна повторная проверка.** Удаление Telnet подтверждено повторным SCA-сканированием: **Failed → Passed**.
 
-## Security and reproducibility
+## Техническая документация
 
-Do **not** publish SSH private keys, passwords, Wazuh installation credential archives, tokens, or unredacted sensitive logs. This repository publishes illustrative configuration snippets and confirmed outcomes; it does not contain full live system configurations. Screenshot evidence is pending review/redaction.
+- [Развёртывание и проверка компонентов](docs/deployment-notes.md)
+- [Расследование учебного инцидента](docs/incident-investigation.md)
+- [Анализ уязвимостей](docs/vulnerability-assessment.md)
+- [Аудит CIS и исправление настройки](docs/sca-hardening.md)
+- [XML: пользовательское правило 100100](rules/soc_lab_rules.xml)
+- [Python: безопасный Active Response](active-response/soc-lab-response.py)
+- [Список необходимых скриншотов](evidence/README.md)
 
-## Next steps
+**Примечание:** подробные технические отчёты пока содержат английский текст; переводим их следующим этапом. Конфигурационные примеры восстановлены по результатам практики и не являются точным экспортом работающих систем.
 
-Add sanitized real screenshots and stronger audit-session correlation; connect this lab to a future read-only AI SOC Assistant.
+## Доказательства и безопасность
 
-**Author:** Evgeny Oleynikov
+Реальные скриншоты Wazuh были получены во время практики, но ещё не добавлены в GitHub: перед публикацией их необходимо проверить и при необходимости обезличить. В репозитории нет приватных SSH-ключей, паролей, токенов или резервных копий учётных данных.
+
+## Дальнейшее развитие
+
+1. Добавить проверенные скриншоты и точные фрагменты журналов.
+2. Уточнить связь между событиями по идентификаторам Auditd/SSH-сессий.
+3. Разработать отдельный учебный проект **AI SOC Assistant / LLM Security**.
+
+---
+
+**Автор:** Евгений Олейников (Evgeny Oleynikov)  
+**Тип проекта:** домашняя учебная лаборатория информационной безопасности.
