@@ -1,15 +1,23 @@
-# Screenshot evidence checklist
+# Скриншоты и подтверждающие материалы
 
-Original dashboard screenshots were seen during the lab but have **not yet been uploaded to this repository**. Do not generate or substitute screenshots to represent evidence.
+В ходе практикумов были получены реальные скриншоты Wazuh Dashboard. Однако **в GitHub они пока не загружены**. Ниже приведён список материалов для подготовки перед публикацией. Скриншоты должны быть настоящими — заменять их сгенерированными изображениями нельзя.
 
-Suggested sanitized files:
-- `01-agent-status.png` — Agent ID 001 active
-- `02-ssh-rule-5715.png` — successful SSH authentication
-- `03-whodata.png` — login user, process, path
-- `04-custom-rule-100100.png` — rule ID and alert level
-- `05-active-response.png` — endpoint response log
-- `06-cve-analysis.png` — vulnerability finding
-- `07-sca-baseline.png` — initial scores
-- `08-sca-check-42060-pass.png` — remediated check
+## Планируемые скриншоты
 
-Redact credentials, public-key fingerprints when appropriate, external IPs and identifying metadata. Add captions that describe observed rather than assumed behavior.
+| Файл | Что должен подтверждать |
+|---|---|
+| `01-agent-status.png` | Подключение агента `linux-client`, ID `001` |
+| `02-ssh-rule-5715.png` | Успешную SSH-аутентификацию |
+| `03-whodata.png` | Исходного пользователя, процесс и путь изменённого файла |
+| `04-custom-rule-100100.png` | Срабатывание собственного правила, уровень 10 |
+| `05-active-response.png` | Запись о выполненной автоматической реакции |
+| `06-cve-analysis.png` | Результат анализа уязвимого пакета |
+| `07-sca-baseline.png` | Исходные показатели SCA |
+| `08-sca-check-42060-pass.png` | Проверку 42060 со статусом Passed после исправления |
+
+## Перед добавлением в репозиторий
+
+- Проверить отсутствие паролей, ключей, токенов и других секретов.
+- При необходимости скрыть отпечатки публичных ключей, внешние IP-адреса и персональные данные.
+- Подписать, что именно показывает каждый скриншот.
+- Не представлять учебное событие как реальную атаку.
