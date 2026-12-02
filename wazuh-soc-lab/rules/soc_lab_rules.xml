@@ -1,4 +1,4 @@
-<!-- Reconstructed rule from verified educational test. -->
+<!-- Восстановленный пример: не экспорт настроек Manager. Проверка описана в deployment-notes.md. -->
 <group name="syscheck,soc_lab,">
   <rule id="100100" level="10">
     <if_sid>550</if_sid>
