@@ -1,0 +1,4 @@
+# Подлинный вывод журнала Debian, переписан без изменений из терминального вывода в чате.
+# Это текстовое доказательство, а не скриншот.
+2026-12-02T08:44:09.146785+00:00 | Rule ID: 100100 | Agent: linux-client | File: /tmp/wazuh-fim-test/whodata-test.txt
+2026-12-02T11:00:42.822050+00:00 | Rule ID: 100100 | Agent: linux-client | File: /tmp/wazuh-fim-test/whodata-test.txt
