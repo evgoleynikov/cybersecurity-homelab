@@ -1,22 +1,271 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Домашняя лаборатория информационной безопасности</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Евгений Олейников — начинающий аналитик SOC. Практические проекты по защите Linux и мониторингу Wazuh: отчёты, исходники и доказательства из домашней лаборатории.">
+  <meta name="theme-color" content="#142d2d">
+  <title>Евгений Олейников — SOC и информационная безопасность</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f5ee;
+      --white: #fff;
+      --ink: #142d2d;
+      --muted: #516361;
+      --line: #cdd7cf;
+      --green: #bbedb5;
+      --accent: #28644a;
+      --dark-text: #c6d6cc;
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.65; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid #28744e; outline-offset: 5px; border-radius: 3px; }
+    code { font-family: "SFMono-Regular", Consolas, monospace; font-size: .88em; overflow-wrap: anywhere; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    .container { width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
+    .skip { position: absolute; top: -100px; left: 20px; z-index: 5; padding: 12px 20px; background: var(--ink); color: var(--white); }
+    .skip:focus { top: 12px; }
+    .header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 13px; font-size: 14px; font-weight: 650; text-decoration: none; line-height: 1.4; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--ink); border-radius: 50%; font-size: 13px; letter-spacing: -.5px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: .08em; }
+    .nav { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; font-size: 14px; }
+    .nav a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: center; padding-block: 84px 76px; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { font-size: clamp(52px, 5.7vw, 82px); letter-spacing: -.065em; margin: 23px 0 25px; font-weight: 650; }
+    .role { max-width: 470px; font-size: 22px; line-height: 1.4; letter-spacing: -.025em; }
+    .intro { max-width: 480px; color: var(--muted); margin-top: 20px; font-size: 16px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 50px; border-radius: 7px; padding: 11px 20px; background: var(--ink); color: var(--white); text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); }
+    .button:hover { background: #254841; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--ink); }
+    .case { position: relative; background: var(--ink); color: var(--white); padding: 30px; border-radius: var(--radius); }
+    .case-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid #3e5753; }
+    .case-top span { color: var(--dark-text); font-size: 11px; letter-spacing: .08em; }
+    .case-top .case-dot { color: var(--green); font-size: 12px; letter-spacing: 0; }
+    .case h2 { margin-top: 24px; font-size: 26px; font-weight: 550; letter-spacing: -.03em; }
+    .case-intro { color: var(--dark-text); font-size: 13px; margin-top: 11px; }
+    .event { margin: 25px 0 24px; padding: 19px; border: 1px solid #3e5753; border-radius: 9px; }
+    .event-label { display: flex; justify-content: space-between; gap: 15px; color: var(--dark-text); font-size: 11px; }
+    .event-id { font-size: 46px; color: var(--green); line-height: 1.2; letter-spacing: -.04em; font-family: Consolas, monospace; margin-top: 9px; }
+    .event-path { margin-top: 11px; font-size: 11px; color: var(--dark-text); overflow-wrap: anywhere; }
+    .event-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0 0; }
+    .event-details dt { font-size: 10px; color: var(--dark-text); }
+    .event-details dd { margin: 2px 0 0; font-size: 13px; }
+    .case-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; width: 100%; color: var(--green); font-size: 13px; text-decoration: none; }
+    .case-link:focus-visible, .contact a:focus-visible { outline-color: var(--green); }
+    .case-link:hover { text-decoration: underline; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); padding-block: 25px; }
+    .fact { border-right: 1px solid var(--line); padding: 0 28px; }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border-right: 0; }
+    .fact strong { display: block; font-size: 25px; letter-spacing: -.04em; font-weight: 600; }
+    .fact span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .section { padding-block: 76px; }
+    .section-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 32px; }
+    .section-title { margin-top: 14px; font-size: clamp(30px, 3vw, 40px); letter-spacing: -.045em; font-weight: 550; }
+    .section-description { color: var(--muted); max-width: 420px; justify-self: end; font-size: 14px; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .project { padding: 32px; border: 1px solid var(--line); background: var(--white); border-radius: var(--radius); display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .project-number { color: var(--muted); font-family: Consolas, monospace; font-size: 13px; }
+    .tag { padding: 5px 10px; border: 1px solid #d5e0d4; color: var(--accent); border-radius: 30px; font-size: 10px; font-weight: 600; letter-spacing: .03em; }
+    .project h3 { margin-top: 34px; font-size: 28px; letter-spacing: -.045em; font-weight: 550; }
+    .project-description { margin-top: 16px; color: var(--muted); font-size: 14px; }
+    .project ul { margin: 23px 0; padding-left: 18px; font-size: 13px; }
+    .project li { padding-left: 3px; margin-bottom: 9px; }
+    .project li::marker { color: var(--accent); }
+    .tech { color: var(--muted); font-family: Consolas, monospace; font-size: 11px; line-height: 1.8; margin-top: auto; padding-top: 10px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+    .project-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; }
+    .skills-section { background: #e9eee6; border-block: 1px solid var(--line); }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .skill { padding-top: 22px; border-top: 1px solid #afc1b4; }
+    .skill h3 { font-size: 20px; font-weight: 550; letter-spacing: -.025em; }
+    .skill p { font-size: 14px; color: var(--muted); margin-top: 14px; }
+    .skill a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; margin-top: 13px; font-weight: 600; }
+    .approach { margin-top: 38px; border-top: 1px solid #afc1b4; padding-top: 22px; max-width: 860px; color: var(--muted); font-size: 13px; }
+    .contact { background: var(--ink); color: var(--white); border-radius: var(--radius); padding: 45px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .contact .eyebrow { color: var(--green); }
+    .contact h2 { font-size: 30px; font-weight: 500; letter-spacing: -.035em; margin-top: 13px; }
+    .contact p { color: var(--dark-text); font-size: 14px; max-width: 540px; margin-top: 14px; }
+    .contact .button { background: var(--green); color: var(--ink); white-space: nowrap; border: 0; }
+    .contact .button:hover { background: #d3f5cb; }
+    .footer { margin-top: -26px; padding-bottom: 28px; display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
+    .footer a { display: inline-flex; min-height: 44px; align-items: center; }
+    @media (max-width: 1000px) {
+      .container { width: min(1160px, calc(100% - 48px)); }
+      .hero { gap: 32px; padding-block: 60px; }
+      .case { padding: 24px; }
+      .role { font-size: 20px; }
+      .nav { gap: 20px; }
+      .project { padding: 26px; }
+    }
+    @media (max-width: 740px) {
+      .header-inner { min-height: 84px; flex-wrap: wrap; padding-block: 17px 10px; gap: 10px 24px; }
+      .nav { gap: 22px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; padding-block: 44px; gap: 36px; }
+      h1 { font-size: clamp(50px, 10.5vw, 72px); margin-block: 20px; }
+      .intro { max-width: 520px; }
+      .case { max-width: 540px; }
+      .case h2 { font-size: 24px; }
+      .facts { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+      .fact { padding-inline: 20px; }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(3) { padding-left: 0; }
+      .fact strong { font-size: 23px; }
+      .section { padding-block: 48px; }
+      .section-heading { grid-template-columns: 1fr; gap: 18px; }
+      .section-description { justify-self: start; max-width: 500px; }
+      .projects, .skills { grid-template-columns: 1fr; }
+      .skills { gap: 28px; }
+      .project h3 { margin-top: 26px; }
+      .contact { flex-direction: column; align-items: flex-start; padding: 30px 26px; gap: 24px; }
+      .contact h2 { font-size: 27px; }
+      .footer { flex-direction: column; gap: 0; margin-top: -12px; }
+    }
+    @media (max-width: 380px) {
+      .container { width: calc(100% - 36px); }
+      .nav { gap: 18px; }
+      .case, .project { padding: 22px; }
+      .event { padding: 15px; }
+      .role { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      a { transition: background-color .15s, border-color .15s; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .container { width: 100%; }
+      .nav, .skip { display: none; }
+      .hero, .section { padding-block: 24px; }
+      .case, .contact, .project { break-inside: avoid; }
+      a { text-decoration: underline; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Домашняя лаборатория информационной безопасности</h1>
-    <h2>Администрирование и защита Linux-сервера</h2>
-    <p>Ubuntu Server 24.04 LTS | Nginx | SSH | UFW</p>
-    <p>Учебная инфраструктура: Linux, сети, мониторинг безопасности и практические проекты.</p>
-    <section id="projects">
-      <h2>Проекты по информационной безопасности</h2>
-      <article>
-        <h3>Wazuh — домашняя SOC-лаборатория</h3>
-        <p>Wazuh 4.14.10, Debian 13, мониторинг SSH, контроль целостности файлов (FIM), Who-data, собственные правила обнаружения, автоматическая реакция (Active Response) и расследование учебного инцидента.</p>
-        <p><a href="https://github.com/evgoleynikov/cybersecurity-homelab/tree/main/wazuh-soc-lab" target="_blank" rel="noopener noreferrer">Технический отчёт на GitHub</a></p>
-      </article>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" aria-label="Евгений Олейников — начало страницы">
+        <span class="brand-mark" aria-hidden="true">ЕО</span>
+        <span>Евгений Олейников<small>ИНФОРМАЦИОННАЯ БЕЗОПАСНОСТЬ</small></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#skills">Навыки</a>
+        <a href="#contacts">Контакт</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <p class="eyebrow">Портфолио · домашняя лаборатория</p>
+          <h1 id="name">Евгений<br>Олейников</h1>
+          <p class="role">Начинающий аналитик SOC / специалист по информационной безопасности.</p>
+          <p class="intro">Разворачиваю Linux-стенды, настраиваю мониторинг Wazuh и разбираю события безопасности. Здесь — выполненные учебные проекты с отчётами, исходниками и доказательствами.</p>
+          <div class="actions">
+            <a class="button" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/evgoleynikov">Профиль GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="case" aria-labelledby="case-title">
+          <div class="case-top"><span>РАЗОБРАННЫЙ СЦЕНАРИЙ</span><span class="case-dot">02.12.2026</span></div>
+          <h2 id="case-title">Кто изменил файл?</h2>
+          <p class="case-intro">Контролируемое изменение на Debian 13. Обнаружение Wazuh и разбор данных Who-data.</p>
+          <div class="event">
+            <div class="event-label"><span>СОБСТВЕННОЕ ПРАВИЛО</span><span>Уровень 10</span></div>
+            <p class="event-id">100100</p>
+            <p class="event-path"><code>/tmp/wazuh-fim-test/whodata-test.txt</code></p>
+            <dl class="event-details">
+              <div><dt>Исходный пользователь</dt><dd><code>evgeny</code></dd></div>
+              <div><dt>Эффективные права</dt><dd><code>root</code></dd></div>
+              <div><dt>Процесс</dt><dd><code>/usr/bin/tee</code></dd></div>
+              <div><dt>Реакция</dt><dd>Запись в журнал</dd></div>
+            </dl>
+          </div>
+          <a class="case-link" href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/wazuh-soc-lab/docs/incident-investigation.md">Читать расследование и выводы <span aria-hidden="true">↗</span></a>
+        </aside>
+      </section>
+      <div class="facts" aria-label="Практические результаты">
+        <div class="fact"><strong>2 проекта</strong><span>Linux и мониторинг безопасности</span></div>
+        <div class="fact"><strong>5715</strong><span>Успешная SSH-аутентификация</span></div>
+        <div class="fact"><strong>100100</strong><span>Собственное правило Wazuh</span></div>
+        <div class="fact"><strong>42060</strong><span>Проверка CIS исправлена</span></div>
+      </div>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / Выполненные работы</p><h2 class="section-title" id="projects-title">Практические проекты</h2></div>
+          <p class="section-description">В каждом отчёте — задача, ход работы, результат и ограничения проверки. Подробности и артефакты открываются на GitHub.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><span class="project-number">ПРОЕКТ 01</span><span class="tag">LINUX / HARDENING</span></div>
+            <h3>Linux Server<br>Deployment &amp; Hardening</h3>
+            <p class="project-description">Развёртывание Ubuntu Server на NAS TerraMaster и базовая защита удалённого доступа.</p>
+            <ul>
+              <li>Вход по ED25519 и проверка отказа парольной аутентификации.</li>
+              <li>UFW: входящие соединения запрещены, настроены исключения для администрирования.</li>
+              <li>Nginx отдаёт собственную страницу в локальной сети.</li>
+            </ul>
+            <p class="tech">Ubuntu 24.04 LTS · QEMU · OpenSSH · UFW · Nginx</p>
+            <div class="project-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/docs/01-linux-server-hardening.md">Технический отчёт <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-number">ПРОЕКТ 02</span><span class="tag">SOC / WAZUH</span></div>
+            <h3>Wazuh SOC<br>Home Lab</h3>
+            <p class="project-description">Мониторинг Debian 13: от сбора событий и своего правила до расследования учебного изменения файла.</p>
+            <ul>
+              <li>FIM и Who-data: пользователь, привилегии и процесс.</li>
+              <li>Правило 100100 и Python Active Response с записью в журнал.</li>
+              <li>Анализ CVE и повторная проверка CIS после удаления Telnet-клиента.</li>
+            </ul>
+            <p class="tech">Wazuh 4.14.10 · Debian 13 · Auditd · Python · XML</p>
+            <div class="project-links">
+              <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/wazuh-soc-lab/README.md">Обзор и результаты <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/wazuh-soc-lab/evidence/README.md">Доказательства <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Подтверждено практикой</p><h2 class="section-title" id="skills-title">Что умею на стенде</h2></div>
+          <p class="section-description">Мой фокус — Junior SOC Analyst / SOC L1 и начальные инженерные задачи по информационной безопасности.</p>
+        </div>
+        <div class="skills">
+          <article class="skill"><h3>Администрировать Linux</h3><p>Виртуальные машины, службы, SSH по ключам, правила сетевого доступа и диагностика по журналам.</p><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/docs/01-linux-server-hardening.md">Пример: защита сервера ↗</a></article>
+          <article class="skill"><h3>Разбирать события</h3><p>SSH, FIM и Auditd: восстановить последовательность, определить пользователя и процесс, проверить свою гипотезу.</p><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/wazuh-soc-lab/docs/incident-investigation.md">Пример: отчёт расследования ↗</a></article>
+          <article class="skill"><h3>Проверять находки</h3><p>Сопоставить CVE с версией пакета, оценить ограничения вывода и повторить SCA-проверку после исправления.</p><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/docs/wazuh-soc-lab-2026/wazuh-soc-lab/docs/vulnerability-assessment.md">Пример: анализ CVE ↗</a></article>
+        </div>
+        <p class="approach">Работаю на собственных учебных ВМ. В отчётах отделяю наблюдение от предположения и отмечаю недостающие данные. Скриншоты подтверждают первоначальную практику; доработанный Python проверен локально, повторное выполнение на Wazuh пока не подтверждено.</p>
+      </div>
     </section>
+    <section class="section container" id="contacts" aria-labelledby="contact-title">
+      <div class="contact">
+        <div><p class="eyebrow">03 / Контакт</p><h2 id="contact-title">Евгений Олейников</h2><p>Мой публичный профиль и технические проекты доступны на GitHub. Рассматриваю начало карьеры в SOC и информационной безопасности.</p></div>
+        <a class="button" href="https://github.com/evgoleynikov">Открыть GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <p>© 2026 Евгений Олейников · Учебное портфолио</p>
+    <a href="https://github.com/evgoleynikov/cybersecurity-homelab">Исходники и технические отчёты ↗</a>
+  </footer>
 </body>
 </html>
