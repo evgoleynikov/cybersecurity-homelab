@@ -1,28 +1,40 @@
-# Security Configuration Assessment — Debian 13
+# Аудит безопасной конфигурации Debian 13 — SCA
 
-**Policy:** Center for Internet Security Debian Linux 13 Benchmark.
+**Политика:** Center for Internet Security Debian Linux 13 Benchmark (CIS).
 
-## Initial dashboard score
+## 1. Первоначальные результаты Wazuh
 
-- Total checks: **207**
-- Passed: **78**
-- Failed: **109**
-- Not applicable: **20**
-- Dashboard score: **41%**
+| Показатель | Значение |
+|---|---:|
+| Всего проверок | **207** |
+| Успешно (Passed) | **78** |
+| Не пройдено (Failed) | **109** |
+| Неприменимо (Not applicable) | **20** |
+| Оценка соответствия политике | **41%** |
 
-This is CIS policy conformity, not a measure of total cybersecurity protection.
+Эта оценка характеризует соответствие настройкам определённой политики CIS, **а не общий процент защищённости операционной системы**.
 
-## Finding and remediation
+## 2. Найденное нарушение
 
-**Check 42060:** Ensure telnet client is not installed.
+**CIS Check 42060 — Ensure telnet client is not installed.**  
+По-русски: «Убедиться, что Telnet-клиент не установлен».
 
-1. Initial result: **Failed**.
-2. `dpkg -l` confirmed installed `inetutils-telnet` version `2:2.6-3+deb13u3`.
-3. Ran `sudo apt-get -s remove inetutils-telnet`; simulation showed only that package would be removed.
-4. Removed the unnecessary package with `sudo apt remove inetutils-telnet`.
-5. Confirmed SSH remained active.
-6. Restarted the Wazuh Agent to trigger a fresh assessment and verified check **42060 = Passed**.
+Изначально результат проверки был **Failed**. Команда `dpkg -l` подтвердила установленный пакет `inetutils-telnet` версии `2:2.6-3+deb13u3`.
 
-**Verified improvement:** One CIS check moved from Failed to Passed. The updated aggregate score was **not captured**, so it is not claimed.
+Telnet не обеспечивает шифрование обычных подключений, поэтому не должен использоваться вместо защищённого SSH для администрирования.
 
-This does not prove complete CIS compliance; many checks still require risk-based analysis.
+## 3. Исправление и проверка
+
+1. Выполнил `sudo apt-get -s remove inetutils-telnet` — это **симуляция** удаления. APT показал, что будет удалён только один пакет.
+2. Удалил ненужный Telnet-клиент командой `sudo apt remove inetutils-telnet`.
+3. Убедился, что служба SSH продолжает работать.
+4. Перезапустил Wazuh Agent для повторного SCA-сканирования.
+5. В Wazuh Dashboard подтвердил: проверка **42060 = Passed**.
+
+## 4. Подтверждённый результат
+
+<code>Failed → Passed</code>
+
+Одна проверка CIS изменила статус с отрицательного на положительный. **Новая общая оценка SCA отдельно не зафиксирована**, поэтому увеличение итогового балла в отчёте не заявляется.
+
+Это не означает полного соответствия CIS: остальные нарушения требуют самостоятельного анализа, оценки применимости и исправлений.
