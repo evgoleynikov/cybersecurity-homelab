@@ -1,0 +1,8 @@
+<!-- Восстановленный пример: не экспорт настроек Manager. Проверка описана в deployment-notes.md. -->
+<group name="syscheck,soc_lab,">
+  <rule id="100100" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/tmp/wazuh-fim-test/whodata-test\.txt$</field>
+    <description>SOC LAB: Monitored test file modified</description>
+  </rule>
+</group>
