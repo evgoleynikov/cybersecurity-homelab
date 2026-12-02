@@ -59,6 +59,12 @@ flowchart TB
 
 Развёртывание Ubuntu Server на NAS TerraMaster, настройка SSH-аутентификации по ключам ED25519, ограничение сетевого доступа через UFW и публикация тестовой страницы Nginx.
   
+**02. Wazuh SOC Home Lab — Threat Detection & Incident Investigation**
+
+[📄 Open the Wazuh SOC Lab technical portfolio](wazuh-soc-lab/README.md)
+
+Wazuh 4.14.10 on Ubuntu with a Debian 13 agent: SSH monitoring, FIM/Who-data, custom rule 100100, safe Active Response, vulnerability assessment, CIS remediation, and a documented controlled investigation. The original source reports and example configurations are under `wazuh-soc-lab/`.
+
 ## Следующие этапы
 
 - [ ] Подготовить технические отчёты
