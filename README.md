@@ -56,6 +56,8 @@
 
 ## Сайт и контакт
 
+Для связи по вакансиям — [Telegram @oleynikovevg](https://t.me/oleynikovevg).
+
 - **GitHub:** [evgoleynikov](https://github.com/evgoleynikov).
 - **Сайт-портфолио:** [публичная версия GitHub Pages](https://evgoleynikov.github.io/cybersecurity-homelab/). [Описание публикации](website/README.md).
 - **Исходники сайта:** [HTML-страница](website/index.html).
