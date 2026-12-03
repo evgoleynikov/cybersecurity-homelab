@@ -1,6 +1,8 @@
 # Евгений Олейников / Evgeny Oleynikov
 
-**Начинающий аналитик SOC / специалист по информационной безопасности**
+**Junior SOC Analyst / SOC L1**
+
+[Сайт-портфолио](https://evgoleynikov.github.io/cybersecurity-homelab/) · [Разбор события в Wazuh](wazuh-soc-lab/docs/incident-investigation.md)
 
 Направление: мониторинг событий, расследование учебных инцидентов и базовая защита Linux.
 
@@ -11,21 +13,21 @@
 | Проект | Что сделано | Результат и материалы |
 |---|---|---|
 | **01 — Linux Server Deployment & Hardening** | Ubuntu Server на NAS TerraMaster, OpenSSH, ED25519, UFW и Nginx | Проверены вход по ключу, отказ парольного входа и локальная HTTP-страница. [Технический отчёт](docs/01-linux-server-hardening.md) |
-| **02 — Wazuh SOC Home Lab** | Wazuh 4.14.10, Debian 13, FIM, Auditd / Who-data, собственное правило и Python Active Response | Правило `100100` уровня `10`, определение пользователя и процесса, журнал реакции, анализ CVE и исправление SCA `42060`. [Обзор проекта](wazuh-soc-lab/README.md) · [Расследование](wazuh-soc-lab/docs/incident-investigation.md) · [Доказательства](wazuh-soc-lab/evidence/README.md) |
+| **02 — Wazuh SOC Home Lab** | Wazuh 4.14.10, Debian 13, FIM, Auditd / Who-data, собственное правило и Python Active Response | Правило `100100` уровня `10`, определение пользователя и процесса, журнал реакции, анализ CVE и исправление SCA `42060`. [Обзор проекта](wazuh-soc-lab/README.md) · [Расследование](wazuh-soc-lab/docs/incident-investigation.md) · [Скриншоты и журнал](wazuh-soc-lab/evidence/README.md) |
 
 ## Дополнительные проекты из учебных PDF-отчётов
 
-Ниже — **пять отдельных учебных кейсов** по ранее выполненным практическим работам. Для каждого подготовлены схема, описание результатов и скриншот из исходного PDF-отчёта.
+Ниже — **пять отдельных учебных кейсов** по ранее выполненным практическим работам. В каталоге собраны описания результатов и скриншоты из исходного PDF-отчёта.
 
 | Проект | Что можно посмотреть |
 |---|---|
-| **03 — [ELK: централизованный сбор логов](projects/03-elk-centralized-logging/README.md)** | Cisco syslog, Debian rsyslog, поиск SSH-событий в Kibana |
-| **04 — [Suricata IDS](projects/04-suricata-ids/README.md)** | Контролируемый Nmap, обнаружение, передача событий на лог-сервер |
-| **05 — [Angie + ModSecurity WAF](projects/05-angie-modsecurity-waf/README.md)** | Сканирование Nikto, события WAF, централизованный журнал |
-| **06 — [Active Directory](projects/06-active-directory/README.md)** | AD DS, DNS, DHCP, DFS и доверительные отношения доменов |
-| **07 — [Cisco: VLAN, ACL, OSPF, GRE/IPsec](projects/07-cisco-network-security/README.md)** | Сегментация, межсетевые ограничения и защищённый туннель |
+| **03 — [ELK: централизованный сбор логов](projects/03-elk-centralized-logging/README.md)** | В Kibana Discover нашёл записи по пользователю и маршрутизатору. Два запроса вернули 7 и 313 результатов. |
+| **04 — [Suricata IDS](projects/04-suricata-ids/README.md)** | Сопоставил предупреждение DNS с SID 2100257 в fast.log сенсора и на сервере журналов по времени и сетевым адресам. |
+| **05 — [Angie + ModSecurity WAF](projects/05-angie-modsecurity-waf/README.md)** | После теста Nikto нашёл запросы тестового хоста в локальном журнале аудита ModSecurity. |
+| **06 — [Active Directory](projects/06-active-directory/README.md)** | Проверил двустороннее доверие доменов. На Windows-клиенте команда whoami показала доменную учётную запись. |
+| **07 — [Cisco: VLAN, ACL, OSPF, GRE/IPsec](projects/07-cisco-network-security/README.md)** | На маршрутизаторе проверил активную ассоциацию IPsec. Счётчики показали 59 зашифрованных и 107 расшифрованных пакетов. |
 
-[Методика подготовки учебных кейсов](projects/README.md).
+[Каталог учебных работ](projects/README.md).
 
 ## Подтверждённая практика
 
