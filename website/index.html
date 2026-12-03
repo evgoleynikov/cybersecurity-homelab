@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Домашняя лаборатория Евгения Олейникова: защита Linux, мониторинг Wazuh и расследование учебных событий. Технические отчёты, исходники и доказательства.">
+  <meta name="description" content="Практическое портфолио Евгения Олейникова: Wazuh, Linux, ELK, Suricata, WAF, Active Directory и безопасность сетей. Учебные проекты и проверенные результаты.">
   <meta name="theme-color" content="#1d252b">
   <title>Евгений Олейников · Домашняя лаборатория ИБ</title>
   <style>
@@ -96,6 +96,7 @@
       <a class="mark" href="#main" aria-label="Евгений Олейников — начало страницы">Е. Олейников</a>
       <nav class="navigation" aria-label="Основная навигация">
         <a href="#practice">Практика</a>
+        <a href="#course-labs">Учебные стенды</a>
         <a href="#skills">Навыки</a>
         <a href="https://github.com/evgoleynikov">GitHub</a>
       </nav>
@@ -143,6 +144,48 @@
         </article>
       </div>
       <p class="section-note">Два реализованных проекта: Linux Server Deployment &amp; Hardening и Wazuh SOC Home Lab. Все сценарии выполнялись на собственных учебных виртуальных машинах.</p>
+    </section>
+
+    <section class="section" id="course-labs" aria-labelledby="course-title">
+      <h2 id="course-title">Проекты из практических занятий</h2>
+      <p class="section-note">Пять кейсов восстановлены по ранее выполненным PDF-отчётам. В каждом есть авторские скриншоты, описание результатов и границы подтверждений. Это исторические учебные стенды, не действующие промышленные системы.</p>
+      <div class="cards" style="margin-top: 26px;">
+        <article class="card">
+          <p class="category">Журналирование</p>
+          <h3>ELK: сбор и анализ логов</h3>
+          <p>Cisco передавал syslog на Debian; события SSH находились в Kibana Discover.</p>
+          <p class="detail">Cisco · rsyslog · Elasticsearch · Kibana</p>
+          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/03-elk-centralized-logging/README.md">Открыть учебный кейс</a></div>
+        </article>
+        <article class="card">
+          <p class="category">Сетевая безопасность</p>
+          <h3>Suricata IDS</h3>
+          <p>Контролируемое сканирование Nmap, обнаружение в fast.log и пересылка события на лог-сервер.</p>
+          <p class="detail">Suricata · Nmap · Debian · syslog</p>
+          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/04-suricata-ids/README.md">Открыть учебный кейс</a></div>
+        </article>
+        <article class="card">
+          <p class="category">Веб-безопасность</p>
+          <h3>Angie + ModSecurity WAF</h3>
+          <p>Проверка веб-сервера, тестирование Nikto, анализ журнала ModSecurity и отправки событий.</p>
+          <p class="detail">Angie · ModSecurity · Nikto</p>
+          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/05-angie-modsecurity-waf/README.md">Открыть учебный кейс</a></div>
+        </article>
+        <article class="card">
+          <p class="category">Windows Server</p>
+          <h3>Active Directory и доверие доменов</h3>
+          <p>Учебные контроллеры домена, DNS, DHCP, DFS и проверка доверительных отношений.</p>
+          <p class="detail">AD DS · DNS · DHCP · DFS</p>
+          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/06-active-directory/README.md">Открыть учебный кейс</a></div>
+        </article>
+        <article class="card">
+          <p class="category">Защита сети</p>
+          <h3>VLAN, ACL и GRE/IPsec</h3>
+          <p>Межсегментные ограничения, OSPF и проверка соединения площадок через защищённый туннель.</p>
+          <p class="detail">Cisco · GNS3 · VLAN · ACL · OSPF · IPsec</p>
+          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/07-cisco-network-security/README.md">Открыть учебный кейс</a></div>
+        </article>
+      </div>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
