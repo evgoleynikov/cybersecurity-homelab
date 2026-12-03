@@ -10,8 +10,8 @@
 
 ```mermaid
 flowchart LR
-  VLAN1["VLAN 1 / Windows"] --> R1["Router 1 / ACL / Inter-VLAN"]
-  VLAN2["VLAN 2 / VPC"] --> R1
+  VLAN1["Сегмент A / Windows"] --> R1["Router 1 / ACL / Inter-VLAN"]
+  VLAN2["Сегмент B / VPC"] --> R1
   R1 <-->|"GRE + IPsec / OSPF"| R2["Router 2"]
   R2 --> Server["Debian / сервер"]
 ```
