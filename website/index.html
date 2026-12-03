@@ -59,6 +59,7 @@
     footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
     footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
     .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 850px) {
       .cards { gap: 22px; }
       .card h3 { font-size: 1.125rem; }
@@ -96,140 +97,35 @@
       <a class="mark" href="#main" aria-label="Евгений Олейников — начало страницы">Е. Олейников</a>
       <nav class="navigation" aria-label="Основная навигация">
         <a href="#practice">Практика</a>
-        <a href="#course-labs">Учебные стенды</a>
-        <a href="#skills">Навыки</a>
+        <a href="#course-labs">Учебные работы</a>
+        <a href="#skills">Wazuh</a>
         <a href="https://github.com/evgoleynikov">GitHub</a>
       </nav>
     </div>
   </header>
   <main class="container" id="main">
     <section class="hero" aria-labelledby="page-title">
-      <p class="meta">Информационная безопасность / Воронеж</p>
-      <h1 id="page-title">Домашняя<br>лаборатория</h1>
-      <p class="role">Евгений Олейников — начинающий аналитик SOC / специалист по информационной безопасности.</p>
-      <p class="intro">Разворачиваю учебные стенды, настраиваю мониторинг и разбираю события безопасности. Здесь собраны выполненные работы, технические отчёты и доступные доказательства.</p>
+      <p class="meta">Воронеж · Домашняя лаборатория ИБ</p>
+      <h1 id="page-title">Евгений Олейников</h1>
+      <p class="role" lang="en">Junior SOC Analyst / SOC L1</p>
+      <p class="intro">В учебном стенде Wazuh определил, кто изменил файл на Debian, с какими правами и каким процессом.</p>
+      <div class="row-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/incident-investigation.md">Разбор события в Wazuh</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab">Все проекты на GitHub</a></div>
     </section>
-
-    <section class="section" id="practice" aria-labelledby="practice-title">
-      <h2 id="practice-title">Практические работы</h2>
-      <div class="cards">
-        <article class="card">
-          <p class="category">Мониторинг</p>
-          <h3>Wazuh SOC Home Lab</h3>
-          <p>Подключил Debian 13 к Wazuh, настроил FIM и Who-data. Создал правило <code>100100</code> уровня <code>10</code> и проверил Active Response с записью в журнал.</p>
-          <p class="detail">Wazuh 4.14.10 · Debian 13 · Auditd · Python · XML</p>
-          <div class="card-links">
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/README.md">Обзор проекта</a>
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/evidence/README.md">Доказательства</a>
-          </div>
-        </article>
-        <article class="card">
-          <p class="category">Расследование</p>
-          <h3>Кто изменил файл</h3>
-          <p>Разобрал учебное изменение через <code>sudo tee</code>: исходный пользователь <code>evgeny</code>, эффективные права <code>root</code>, процесс <code>/usr/bin/tee</code>. Составил хронологию и SOC Incident Ticket.</p>
-          <p class="detail">2 декабря 2026 года · SSH · FIM · Who-data</p>
-          <p class="card-note">Отчёт в рамках проекта Wazuh.</p>
-          <div class="card-links">
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/incident-investigation.md">Читать расследование</a>
-          </div>
-        </article>
-        <article class="card">
-          <p class="category">Linux</p>
-          <h3>Ubuntu на домашнем NAS</h3>
-          <p>Развернул виртуальную машину в QEMU, настроил SSH по ключу ED25519, отключил парольную аутентификацию и ограничил доступ через UFW. Запустил Nginx для страницы портфолио.</p>
-          <p class="detail">TerraMaster · Ubuntu 24.04 LTS · OpenSSH · UFW · Nginx</p>
-          <div class="card-links">
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/docs/01-linux-server-hardening.md">Технический отчёт</a>
-          </div>
-        </article>
-      </div>
-      <p class="section-note">Два реализованных проекта: Linux Server Deployment &amp; Hardening и Wazuh SOC Home Lab. Все сценарии выполнялись на собственных учебных виртуальных машинах.</p>
-    </section>
-
-    <section class="section" id="course-labs" aria-labelledby="course-title">
-      <h2 id="course-title">Проекты из практических занятий</h2>
-      <p class="section-note">Пять практических кейсов по ELK, Suricata, ModSecurity, Active Directory и Cisco: задачи, выполненные настройки и реальные скриншоты из моих технических отчётов.</p>
-      <div class="cards" style="margin-top: 26px;">
-        <article class="card">
-          <p class="category">Журналирование</p>
-          <h3>ELK: сбор и анализ логов</h3>
-          <p>Cisco передавал syslog на Debian; события SSH находились в Kibana Discover.</p>
-          <p class="detail">Cisco · rsyslog · Elasticsearch · Kibana</p>
-          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/03-elk-centralized-logging/README.md">Открыть учебный кейс</a></div>
-        </article>
-        <article class="card">
-          <p class="category">Сетевая безопасность</p>
-          <h3>Suricata IDS</h3>
-          <p>Контролируемое сканирование Nmap, обнаружение в fast.log и пересылка события на лог-сервер.</p>
-          <p class="detail">Suricata · Nmap · Debian · syslog</p>
-          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/04-suricata-ids/README.md">Открыть учебный кейс</a></div>
-        </article>
-        <article class="card">
-          <p class="category">Веб-безопасность</p>
-          <h3>Angie + ModSecurity WAF</h3>
-          <p>Проверка веб-сервера, тестирование Nikto, анализ журнала ModSecurity и отправки событий.</p>
-          <p class="detail">Angie · ModSecurity · Nikto</p>
-          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/05-angie-modsecurity-waf/README.md">Открыть учебный кейс</a></div>
-        </article>
-        <article class="card">
-          <p class="category">Windows Server</p>
-          <h3>Active Directory и доверие доменов</h3>
-          <p>Учебные контроллеры домена, DNS, DHCP, DFS и проверка доверительных отношений.</p>
-          <p class="detail">AD DS · DNS · DHCP · DFS</p>
-          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/06-active-directory/README.md">Открыть учебный кейс</a></div>
-        </article>
-        <article class="card">
-          <p class="category">Защита сети</p>
-          <h3>VLAN, ACL и GRE/IPsec</h3>
-          <p>Межсегментные ограничения, OSPF и проверка соединения площадок через защищённый туннель.</p>
-          <p class="detail">Cisco · GNS3 · VLAN · ACL · OSPF · IPsec</p>
-          <div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/07-cisco-network-security/README.md">Открыть учебный кейс</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Что проверил на практике</h2>
-      <article class="row">
-        <p class="category">Администрирование</p>
-        <div>
-          <h3>Linux и удалённый доступ</h3>
-          <p>Виртуальные машины, диагностика служб, проверка ключа хоста, ED25519 и правила UFW. Проверены вход по ключу, отказ парольного входа и локальная HTTP-страница.</p>
-          <div class="row-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/docs/01-linux-server-hardening.md">Развёртывание и защита сервера</a></div>
-        </div>
-      </article>
-      <article class="row">
-        <p class="category">Оценка состояния</p>
-        <div>
-          <h3>Уязвимости пакетов и конфигурация CIS</h3>
-          <p>Проверил версии GCC и libxml2, доступность исправлений и ограничения оценки риска. После удаления ненужного Telnet-клиента проверка SCA <code>42060</code> перешла из <code>Failed</code> в <code>Passed</code>.</p>
-          <div class="row-links">
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/vulnerability-assessment.md">Анализ CVE</a>
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/sca-hardening.md">Исправление SCA</a>
-          </div>
-        </div>
-      </article>
-      <article class="row">
-        <p class="category">Обнаружение и реакция</p>
-        <div>
-          <h3>Собственное правило и Python Active Response</h3>
-          <p>Правило обнаруживает изменение одного тестового файла. Реакция записывает событие в журнал агента. Скриншоты подтверждают первоначальную практику; доработанный Python прошёл локальные проверки, повторный запуск этой версии на Wazuh не подтверждён.</p>
-          <div class="row-links">
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/rules/soc_lab_rules.xml">Правило 100100</a>
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/active-response/soc-lab-response.py">Скрипт реакции</a>
-            <a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/deployment-notes.md">Настройка и проверки</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="section" aria-labelledby="about-title">
-      <h2 id="about-title">О работе с лабораторией</h2>
-      <div class="about">
-        <p>Мой фокус — Junior SOC Analyst / SOC L1 и начальные инженерные задачи по информационной безопасности. В отчётах отделяю наблюдения от предположений и отмечаю данные, которых не хватает для вывода.</p>
-        <p>Мониторинг Wazuh выполнялся на отдельном стенде VirtualBox на Lenovo. Ubuntu на NAS используется для практики администрирования и размещения страницы. Отчёты и исходники проектов размещены в GitHub.</p>
-      </div>
-    </section>
+    <section class="section" id="practice"><h2>Основные проекты</h2><div class="cards pair">
+<article class="card"><h3>Wazuh · Кто изменил файл</h3><p>По данным Who-data установил, что evgeny изменил файл через /usr/bin/tee с правами root. Правило 100100 сработало с уровнем 10. Изменение было согласовано, поэтому я назначил низкий приоритет и закрыл учебный случай без эскалации.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/incident-investigation.md">Карточка инцидента</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/evidence/README.md">Скриншоты и журнал</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/README.md">Стенд Wazuh</a></div></article>
+<article class="card"><h3>Ubuntu на домашнем NAS</h3><p>Настроил SSH по ED25519 и проверил отказ при подключении без ключа. После включения UFW с разрешённого MacBook открыл страницу Nginx и повторно вошёл по SSH.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/docs/01-linux-server-hardening.md">Проверки SSH, UFW и Nginx</a></div></article>
+</div></section>
+    <section class="section" id="course-labs"><h2>Учебные работы</h2><div class="cards">
+<article class="card"><h3>Suricata IDS</h3><p>Сопоставил предупреждение DNS с SID 2100257 в fast.log сенсора и на сервере журналов по времени и сетевым адресам.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/04-suricata-ids/README.md">События Suricata</a></div></article>
+<article class="card"><h3>ELK</h3><p>В Kibana Discover нашёл записи по пользователю и маршрутизатору. Два запроса вернули 7 и 313 результатов.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/03-elk-centralized-logging/README.md">Поиск в Kibana</a></div></article>
+<article class="card"><h3>Angie и ModSecurity</h3><p>После теста Nikto нашёл запросы тестового хоста в локальном журнале аудита ModSecurity.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/05-angie-modsecurity-waf/README.md">Журнал WAF</a></div></article>
+<article class="card"><h3>Active Directory</h3><p>Проверил двустороннее доверие доменов. На Windows-клиенте команда whoami показала доменную учётную запись.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/06-active-directory/README.md">Доверие доменов и вход</a></div></article>
+<article class="card"><h3>Cisco и IPsec</h3><p>На маршрутизаторе проверил активную ассоциацию IPsec. Счётчики показали 59 зашифрованных и 107 расшифрованных пакетов.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/07-cisco-network-security/README.md">Состояние туннеля</a></div></article>
+</div></section>
+    <section class="section" id="skills"><h2>Дополнительно по Wazuh</h2><div class="cards pair">
+<article class="card"><h3>Регистрация срабатывания</h3><p>Две строки из терминала относятся к первоначальной реакции. Текущий Python пишет JSON Lines и прошёл локальные тесты. XML восстановлен по практике.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/active-response/soc-lab-response.py">Python</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/rules/soc_lab_rules.xml">XML</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/deployment-notes.md">Проверка версий</a></div></article>
+<article class="card"><h3>Проверка Debian</h3><p>Удалил Telnet-клиент и при повторной проверке Wazuh SCA получил Passed для пункта 42060.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/sca-hardening.md">Проверка SCA</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/vulnerability-assessment.md">Разбор CVE</a></div></article>
+</div></section>
   </main>
   <div class="container">
     <footer>

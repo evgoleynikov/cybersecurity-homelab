@@ -4,10 +4,10 @@
 
 | № | Проект | Что подтверждается материалами |
 |---|---|---|
-| 03 | [Централизованный сбор логов в ELK](03-elk-centralized-logging/README.md) | Cisco SSH/syslog, журналы rsyslog, поиск событий в Kibana Discover |
-| 04 | [Suricata IDS](04-suricata-ids/README.md) | Тест Nmap, события в fast.log, пересылка на лог-сервер |
-| 05 | [WAF на Angie и ModSecurity](05-angie-modsecurity-waf/README.md) | Сканирование Nikto, записи аудита WAF, централизованный syslog |
-| 06 | [Active Directory](06-active-directory/README.md) | Доменные службы, DFS и снимок доверительных отношений |
-| 07 | [Cisco Network Security](07-cisco-network-security/README.md) | VLAN, ACL, OSPF, проверки GRE/IPsec и ограничения доступности |
+| 03 | [Централизованный сбор логов в ELK](03-elk-centralized-logging/README.md) | В Kibana Discover нашёл записи по пользователю и маршрутизатору. Два запроса вернули 7 и 313 результатов. |
+| 04 | [Suricata IDS](04-suricata-ids/README.md) | Сопоставил предупреждение DNS с SID 2100257 в fast.log сенсора и на сервере журналов по времени и сетевым адресам. |
+| 05 | [WAF на Angie и ModSecurity](05-angie-modsecurity-waf/README.md) | После теста Nikto нашёл запросы тестового хоста в локальном журнале аудита ModSecurity. |
+| 06 | [Active Directory](06-active-directory/README.md) | Проверил двустороннее доверие доменов. На Windows-клиенте команда whoami показала доменную учётную запись. |
+| 07 | [Cisco Network Security](07-cisco-network-security/README.md) | На маршрутизаторе проверил активную ассоциацию IPsec. Счётчики показали 59 зашифрованных и 107 расшифрованных пакетов. |
 
 [Главная страница портфолио](../README.md)
