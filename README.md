@@ -15,6 +15,11 @@
 | **01 — Linux Server Deployment & Hardening** | Ubuntu Server на NAS TerraMaster, OpenSSH, ED25519, UFW и Nginx | Проверены вход по ключу, отказ парольного входа и локальная HTTP-страница. [Технический отчёт](docs/01-linux-server-hardening.md) |
 | **02 — Wazuh SOC Home Lab** | Wazuh 4.14.10, Debian 13, FIM, Auditd / Who-data, собственное правило и Python Active Response | Правило `100100` уровня `10`, определение пользователя и процесса, журнал реакции, анализ CVE и исправление SCA `42060`. [Обзор проекта](wazuh-soc-lab/README.md) · [Расследование](wazuh-soc-lab/docs/incident-investigation.md) · [Скриншоты и журнал](wazuh-soc-lab/evidence/README.md) |
 
+## Практические бизнес-кейсы
+
+- [Миграция и безопасность корпоративной почты](projects/corporate-email-security/README.md) — После перебоев у Beget подготовил четыре ящика в Timeweb и переключил приём почты для действующего домена.
+- [Восстановление доступности корпоративных данных](projects/corporate-data-recovery-api/README.md) — Скачал 1 857 файлов из четырёх исходных каталогов. Успешность выгрузки через REST API составила 99,68%.
+
 ## Дополнительные проекты из учебных PDF-отчётов
 
 Ниже — **пять отдельных учебных кейсов** по ранее выполненным практическим работам. В каталоге собраны описания результатов и скриншоты из исходного PDF-отчёта.
