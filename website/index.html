@@ -6,89 +6,7 @@
   <meta name="description" content="Практическое портфолио Евгения Олейникова: Wazuh, Linux, ELK, Suricata, WAF, Active Directory и безопасность сетей. Учебные проекты и проверенные результаты.">
   <meta name="theme-color" content="#1d252b">
   <title>Евгений Олейников · Домашняя лаборатория ИБ</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --background: #1d252b;
-      --text: #f1eee5;
-      --muted: #c1c6c5;
-      --accent: #f0bb76;
-      --accent-line: #d5ab76;
-      --line: #687279;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 24px; }
-    body { margin: 0; color: var(--text); background: var(--background); font: 1.0625rem/1.5 Arial, sans-serif; }
-    a { color: inherit; text-underline-offset: 5px; }
-    a:hover { color: var(--accent); }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-    code { font: .9em/1.5 "Courier New", monospace; overflow-wrap: anywhere; }
-    h1, h2, h3, p { margin: 0; }
-    .container { max-width: 1180px; margin-inline: auto; padding-inline: 6%; }
-    .skip { position: absolute; top: -100px; left: 20px; padding: 12px 18px; background: var(--text); color: var(--background); z-index: 1; }
-    .skip:focus { top: 12px; }
-    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid var(--line); }
-    .mark { color: var(--accent); font: bold 1.25rem/1.4 Georgia, serif; text-decoration: none; }
-    .navigation { display: flex; flex-wrap: wrap; gap: 12px 25px; font-size: .9375rem; }
-    .navigation a { display: inline-flex; align-items: center; min-height: 44px; }
-    .hero { padding: 50px 0 42px; }
-    .meta, .category, .detail { font: .875rem/1.6 "Courier New", monospace; }
-    .meta, .category { color: var(--accent); }
-    h1 { font: normal clamp(3rem, 6.6vw, 5.75rem)/.99 Georgia, serif; letter-spacing: -.05em; margin: 16px 0 24px; }
-    .hero p { max-width: 52ch; }
-    .hero .role { margin-bottom: 13px; }
-    .hero .intro { color: var(--muted); }
-    h2 { font: normal 2.125rem/1.2 Georgia, serif; margin: 12px 0 24px; }
-    .section { margin-bottom: 46px; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-    .card { display: flex; flex-direction: column; min-width: 0; padding: 20px 0 0; border-top: 3px solid var(--accent-line); }
-    .card h3 { font: bold 1.25rem/1.35 Arial, sans-serif; margin: 18px 0 10px; }
-    .card p { font-size: 1rem; }
-    .card .detail { color: var(--muted); margin-top: 18px; font-size: .875rem; }
-    .card-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: auto; padding-top: 20px; font-size: .9375rem; }
-    .card-links a { display: inline-flex; min-height: 44px; align-items: center; }
-    .card-note { color: var(--muted); margin-top: 10px; font-size: .875rem; }
-    .section-note { color: var(--muted); max-width: 76ch; font-size: .9375rem; margin-top: 24px; }
-    .row { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 4%; padding: 22px 0; border-top: 1px solid var(--line); }
-    .row h3 { font-size: 1.125rem; line-height: 1.4; margin: 0 0 7px; }
-    .row p { color: var(--muted); max-width: 65ch; font-size: 1rem; }
-    .row-links { display: flex; gap: 0 24px; flex-wrap: wrap; padding-top: 10px; font-size: .9375rem; }
-    .row-links a { display: inline-flex; align-items: center; min-height: 44px; }
-    .about { max-width: 75ch; color: var(--muted); font-size: 1rem; }
-    .about p + p { margin-top: 16px; }
-    footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding: 24px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-    footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 850px) {
-      .cards { gap: 22px; }
-      .card h3 { font-size: 1.125rem; }
-    }
-    @media (max-width: 720px) {
-      .header-inner { flex-wrap: wrap; gap: 8px 24px; }
-      .navigation { gap: 8px 22px; }
-      .hero { padding: 32px 0 34px; }
-      h1 { font-size: clamp(2.75rem, 9.8vw, 4.5rem); }
-      h2 { font-size: 1.8125rem; }
-      .cards { grid-template-columns: 1fr; gap: 28px; }
-      .card { padding-top: 18px; }
-      .card h3 { font-size: 1.25rem; margin-top: 12px; }
-      .card p { max-width: 58ch; }
-      .card-links { padding-top: 12px; }
-      .section { margin-bottom: 36px; }
-      .row { grid-template-columns: 1fr; gap: 12px; }
-      footer { align-items: flex-start; }
-    }
-    @media print {
-      :root { color-scheme: light; --background: white; --text: #17212b; --muted: #34434e; --accent: #6a410b; --accent-line: #6a410b; --line: #7a858c; }
-      .container { max-width: none; padding-inline: 0; }
-      .navigation, .skip { display: none; }
-      .hero { padding-block: 25px; }
-      h1 { font-size: 3.5rem; }
-      .cards { grid-template-columns: 1fr; }
-      .card, .row { break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
   <a class="skip" href="#main">Перейти к содержимому</a>
@@ -114,6 +32,10 @@
     <section class="section" id="practice"><h2>Основные проекты</h2><div class="cards pair">
 <article class="card"><h3>Wazuh · Расследование изменения файла</h3><p>По данным Who-data установил, что evgeny изменил файл через /usr/bin/tee с правами root. Правило 100100 сработало с уровнем 10. Изменение было согласовано, поэтому я назначил низкий приоритет и закрыл учебный случай без эскалации.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/docs/incident-investigation.md">Карточка инцидента</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/evidence/README.md">Скриншоты и журнал</a><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/wazuh-soc-lab/README.md">Стенд Wazuh</a></div></article>
 <article class="card"><h3>Ubuntu на домашнем NAS</h3><p>Настроил SSH по ED25519 и проверил отказ при подключении без ключа. После включения UFW с разрешённого MacBook открыл страницу Nginx и повторно вошёл по SSH.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/docs/01-linux-server-hardening.md">Проверки SSH, UFW и Nginx</a></div></article>
+</div></section>
+    <section class="section" id="business"><h2>Практические бизнес-кейсы</h2><div class="cards pair">
+<article class="card"><h3>Миграция и безопасность корпоративной почты</h3><p>После перебоев у Beget подготовил четыре ящика в Timeweb и переключил приём почты для действующего домена.</p><div class="card-links"><a href="corporate-email-security.html">Ход миграции</a></div></article>
+<article class="card"><h3>Восстановление доступности корпоративных данных</h3><p>Скачал 1 857 файлов из четырёх исходных каталогов. Успешность выгрузки через REST API составила 99,68%.</p><div class="card-links"><a href="corporate-data-recovery-api.html">Результаты выгрузки</a></div></article>
 </div></section>
     <section class="section" id="course-labs"><h2>Учебные работы</h2><div class="cards">
 <article class="card"><h3>Suricata IDS</h3><p>Сопоставил предупреждение DNS с SID 2100257 в fast.log сенсора и на сервере журналов по времени и сетевым адресам.</p><div class="card-links"><a href="https://github.com/evgoleynikov/cybersecurity-homelab/blob/main/projects/04-suricata-ids/README.md">События Suricata</a></div></article>
