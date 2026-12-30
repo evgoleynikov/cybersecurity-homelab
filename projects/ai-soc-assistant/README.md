@@ -1,5 +1,7 @@
 # AI SOC Assistant — первичный анализ алертов Wazuh
 
+[На сайте](https://evgoleynikov.github.io/cybersecurity-homelab/#ai-soc-assistant) · [Все проекты](../../README.md) · [LinkedIn](https://www.linkedin.com/in/evgoleynikov/)
+
 **Python · Streamlit · Wazuh Indexer · SSH · Ollama**
 
 В домашней лаборатории я собрал приложение, которое помогает аналитику SOC находить серии ошибок аутентификации и сопоставлять результаты проверок конфигурации. Для каждого совпадения можно проверить агента, правило и временной интервал.
