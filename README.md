@@ -2,7 +2,7 @@
 
 **Junior SOC Analyst / SOC L1**
 
-[Сайт-портфолио](https://evgoleynikov.github.io/cybersecurity-homelab/) · [Разбор события в Wazuh](wazuh-soc-lab/docs/incident-investigation.md)
+[Сайт-портфолио](https://evgoleynikov.github.io/cybersecurity-homelab/) · [LinkedIn](https://www.linkedin.com/in/evgoleynikov/) · [Разбор события в Wazuh](wazuh-soc-lab/docs/incident-investigation.md)
 
 Направление: мониторинг событий, расследование учебных инцидентов и базовая защита Linux.
 
